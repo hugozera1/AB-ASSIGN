@@ -4,6 +4,8 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip,
 import { Activity, MousePointerClick, Clock, FileText } from 'lucide-react';
 import { format, subDays } from 'date-fns';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+
 function App() {
   const [metrics, setMetrics] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -23,7 +25,7 @@ function App() {
   const fetchMetrics = async (showLoading = true) => {
     if(showLoading) setLoading(true);
     try {
-      const { data } = await axios.get(`http://localhost:3000/metrics?startDate=${dateRange.start}&endDate=${dateRange.end}`);
+      const { data } = await axios.get(`${API_URL}/metrics?startDate=${dateRange.start}&endDate=${dateRange.end}`);
       setMetrics(data);
     } catch (error) {
       console.error('Error fetching metrics', error);

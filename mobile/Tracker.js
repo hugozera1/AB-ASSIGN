@@ -17,7 +17,7 @@ try {
   console.log('Failed to parse dynamic IP, using fallback', e);
 }
 
-const API_URL = `http://${ip}:3000`;
+const API_URL = process.env.EXPO_PUBLIC_API_URL || `http://${ip}:3000`;
 
 export const trackEvent = async (type, payload) => {
   try {
